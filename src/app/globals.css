@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f0df;
+  --paper-deep: #eee1c9;
+  --ink: #49382f;
+  --muted: #8b7665;
+  --rose: #b76e70;
+  --rose-dark: #8f4f54;
+  --line: rgba(112, 83, 61, .18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f4ead7;
+  font-family: 'DM Sans', sans-serif;
+}
+button { cursor: pointer; }
+::selection { background: #e9c5bd; color: #49382f; }
+
+.paper-bg {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(116, 83, 54, .09) .65px, transparent .65px);
+  background-size: 7px 7px;
+}
+.serif { font-family: 'Playfair Display', Georgia, serif; }
+.script { font-family: 'Great Vibes', cursive; }
+.eyebrow {
+  color: var(--rose-dark);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.12;
+  font-weight: 400;
+}
+.ornament { color: var(--rose); letter-spacing: .5em; }
+.envelope-scene { perspective: 1200px; }
+.envelope {
+  position: relative;
+  width: min( min(82vw, 390px), 390px);
+  height: 255px;
+  margin: 0 auto;
+  filter: drop-shadow(0 24px 24px rgba(77, 48, 35, .18));
+}
+.envelope-back {
+  position: absolute; inset: 0;
+  background: #d7bba0;
+  border-radius: 8px;
+}
+.envelope-front {
+  position: absolute; inset: 0;
+  background: #ead7bc;
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 8px;
+}
+.envelope-flap {
+  position: absolute; inset: 0;
+  background: #e5c9ad;
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1), z-index .1s .45s;
+  z-index: 5;
+}
+.envelope.open .envelope-flap { transform: rotateX(180deg); z-index: 0; }
+.letter-card {
+  position: absolute;
+  left: 7%; width: 86%; bottom: 8px; height: 86%;
+  background: #fffaf0;
+  border: 1px solid rgba(126, 92, 65, .2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: transform 1s .35s ease;
+  z-index: 2;
+}
+.envelope.open .letter-card { transform: translateY(-155px); }
+.seal {
+  position: absolute; z-index: 6; left: 50%; top: 54%;
+  transform: translate(-50%, -50%);
+  width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff4e8; background: #a9575d;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.2), 0 3px 10px #79514b55;
+  transition: opacity .2s;
+}
+.envelope.open .seal { opacity: 0; }
+.photo-frame {
+  background: #fffaf0;
+  padding: 10px 10px 35px;
+  box-shadow: 0 8px 22px rgba(77, 48, 35, .12);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.photo-frame:hover { transform: rotate(0deg) translateY(-5px); box-shadow: 0 16px 28px rgba(77,48,35,.17); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.timeline-line { background: linear-gradient(to bottom, transparent, #c99b89 8%, #c99b89 92%, transparent); }
+.timeline-dot { box-shadow: 0 0 0 5px #f8f0df, 0 0 0 6px #c99b89; }
+.paper-rule { border-color: var(--line); }
+.soft-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  border: 1px solid #b77b75; color: #8f4f54; border-radius: 999px;
+  padding: .8rem 1.25rem; font-size: .82rem; font-weight: 600;
+  transition: all .2s ease;
+}
+.soft-button:hover { background: #a9575d; color: #fff8ef; transform: translateY(-2px); }
+.music-button {
+  position: fixed; right: 18px; bottom: 18px; z-index: 30;
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 15px; border-radius: 999px;
+  color: #fff8ef; background: #87565a;
+  box-shadow: 0 8px 22px #563b3533; font-size: .78rem;
+}
+.music-button:hover { background: #6f4449; }
+.fade-up { animation: fadeUp .8s both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
