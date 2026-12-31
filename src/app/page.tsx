@@ -99,7 +99,7 @@ export default function Home() {
                 <div className="text-center mb-10"><Feather className="mx-auto text-[#b76e70] mb-4" size={23} /><p className="eyebrow">{content.displayText.letterEyebrow}</p></div>
                 <h2 className="serif text-2xl sm:text-3xl mb-7 italic">{content.letterGreeting}</h2>
                 <div className="space-y-5 text-[.94rem] sm:text-base leading-8 text-[#665448]">
-                  {content.letterParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                  {content.letterParagraphs.map((paragraph: string, index: number) => <p key={index}>{paragraph}</p>)}
                 </div>
                 <div className="mt-10">
                   <p className="serif italic text-[#806d5d]">{content.letterSignoff}</p>
