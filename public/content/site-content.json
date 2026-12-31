@@ -1,8 +1,8 @@
 {
   "recipientName": "Keira",
-  "senderName": "Your person",
+  "senderName": "Lans",
   "relationshipStartDate": "2026-11-02",
-  "introLine": "A little place for all the moments that mean the world to me.",
+  "introLine": "",
   "letterGreeting": "To my first love,",
   "letterParagraphs": [
     "I made this little corner of the internet just for you. It may be simple, but every part of it carries a thought of you and a little piece of what you mean to me.",
@@ -50,8 +50,8 @@
     }
   ],
   "displayText": {
-    "envelopeEyebrow": "A letter, just for you",
-    "envelopeHeading": "A little something for you",
+    "envelopeEyebrow": "",
+    "envelopeHeading": "",
     "tapHint": "Tap the little heart to open ♡",
     "envelopeFooter": "made with love, and only you in mind ♡",
     "heroEyebrow": "A collection of little forever moments",
