@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -7,8 +6,32 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Sparkles, Star, Feather, ArrowDown } from "lucide-react";
 import { siteContent as defaultContent } from "@/data/memories";
 
+const DEFAULT_DISPLAY_TEXT = {
+  envelopeEyebrow: "A letter, just for you",
+  envelopeHeading: "A little something for you",
+  tapHint: "Tap the heart to open",
+  envelopeFooter: "Made with love, just for you",
+  heroEyebrow: "A collection of little forever moments",
+  heroScript: "A story worth keeping",
+  comeInside: "Come inside",
+  letterEyebrow: "A letter from my heart",
+  storyEyebrow: "Every story has its little chapters",
+  storyHeading: "The Story So Far",
+  storySubheading: "And the best part is, we're not done yet.",
+  counterEyebrow: "A little count of us",
+  counterText: "Every day is a page worth keeping.",
+  counterLabel: "Days and counting",
+  footerScript: "To more memories together",
+  footerCredit: "Made with love"
+};
+
+type SiteContent = typeof defaultContent & {
+  displayText: typeof DEFAULT_DISPLAY_TEXT;
+};
+
 function daysBetween(startDate: string) {
   const start = new Date(`${startDate}T00:00:00`);
+
   if (Number.isNaN(start.getTime())) return 0;
 
   const today = new Date();
@@ -19,20 +42,37 @@ function daysBetween(startDate: string) {
   );
 
   const diff = localToday.getTime() - start.getTime();
+
   return Math.max(0, Math.floor(diff / 86400000));
 }
 
 export default function Home() {
   const [opened, setOpened] = useState(false);
-  const [content, setContent] = useState<any>(defaultContent);
+
+  const [content, setContent] = useState<SiteContent>({
+    ...defaultContent,
+    displayText: DEFAULT_DISPLAY_TEXT
+  });
 
   useEffect(() => {
     fetch("/content/site-content.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data) setContent(data);
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load website content");
+        return response.json();
       })
-      .catch(() => {});
+      .then((data) => {
+        setContent({
+          ...defaultContent,
+          ...data,
+          displayText: {
+            ...DEFAULT_DISPLAY_TEXT,
+            ...(data.displayText ?? {})
+          }
+        });
+      })
+      .catch((error) => {
+        console.error("Content loading error:", error);
+      });
   }, []);
 
   const days = useMemo(
@@ -42,13 +82,11 @@ export default function Home() {
 
   useEffect(() => {
     if (opened) {
-      window.setTimeout(
-        () =>
-          document
-            .getElementById("home")
-            ?.scrollIntoView({ behavior: "smooth" }),
-        650
-      );
+      window.setTimeout(() => {
+        document
+          .getElementById("home")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 650);
     }
   }, [opened]);
 
@@ -89,6 +127,7 @@ export default function Home() {
                   <span className="script text-4xl text-[#a9575d]">
                     Dear {content.recipientName},
                   </span>
+
                   <Heart
                     size={17}
                     className="mt-3 text-[#b76e70]"
@@ -193,7 +232,7 @@ export default function Home() {
 
                 <div className="space-y-5 text-[.94rem] sm:text-base leading-8 text-[#665448]">
                   {content.letterParagraphs.map(
-                    (paragraph: string, index: number) => (
+                    (paragraph, index) => (
                       <p key={index}>{paragraph}</p>
                     )
                   )}
@@ -235,50 +274,45 @@ export default function Home() {
               </div>
 
               <div className="space-y-16 sm:space-y-24">
-                {content.timeline.map(
-                  (
-                    item: (typeof defaultContent.timeline)[number],
-                    index: number
-                  ) => (
-                    <motion.article
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.55 }}
-                      className={`story-entry flex flex-col gap-7 sm:gap-12 sm:items-center ${
-                        index % 2
-                          ? "sm:flex-row-reverse"
-                          : "sm:flex-row"
-                      }`}
-                    >
-                      <div className="story-photo relative w-full sm:w-1/2 aspect-[5/4] overflow-hidden bg-[#e8d9c3]">
-                        <Image
-                          src={item.photo.src}
-                          alt={item.photo.alt}
-                          fill
-                          unoptimized
-                          sizes="(max-width: 640px) 100vw, 50vw"
-                          className="object-cover"
-                        />
-                      </div>
+                {content.timeline.map((item, index) => (
+                  <motion.article
+                    key={index}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.55 }}
+                    className={`story-entry flex flex-col gap-7 sm:gap-12 sm:items-center ${
+                      index % 2
+                        ? "sm:flex-row-reverse"
+                        : "sm:flex-row"
+                    }`}
+                  >
+                    <div className="story-photo relative w-full sm:w-1/2 aspect-[5/4] overflow-hidden bg-[#e8d9c3]">
+                      <Image
+                        src={item.photo.src}
+                        alt={item.photo.alt}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
 
-                      <div className="w-full sm:w-1/2 sm:px-5">
-                        <p className="eyebrow mb-3">{item.date}</p>
+                    <div className="w-full sm:w-1/2 sm:px-5">
+                      <p className="eyebrow mb-3">{item.date}</p>
 
-                        <h3 className="serif text-2xl sm:text-3xl mb-4">
-                          {item.title}
-                        </h3>
+                      <h3 className="serif text-2xl sm:text-3xl mb-4">
+                        {item.title}
+                      </h3>
 
-                        <p className="text-sm sm:text-base leading-8 text-[#806d5d]">
-                          {item.description}
-                        </p>
+                      <p className="text-sm sm:text-base leading-8 text-[#806d5d]">
+                        {item.description}
+                      </p>
 
-                        <div className="ornament mt-6">♡ &nbsp; ✦</div>
-                      </div>
-                    </motion.article>
-                  )
-                )}
+                      <div className="ornament mt-6">♡ &nbsp; ✦</div>
+                    </div>
+                  </motion.article>
+                ))}
               </div>
             </div>
           </section>
@@ -290,6 +324,60 @@ export default function Home() {
                 size={25}
                 fill="currentColor"
               />
+
+              <p className="eyebrow mb-3">
+                {content.displayText.counterEyebrow}
+              </p>
+
+              <p className="serif text-2xl sm:text-3xl">
+                {content.displayText.counterText}
+              </p>
+
+              <div className="my-8">
+                <p className="script text-7xl sm:text-8xl text-[#a9575d]">
+                  {days.toLocaleString()}
+                </p>
+
+                <p className="text-xs tracking-[.2em] uppercase text-[#806d5d] mt-2">
+                  {content.displayText.counterLabel}
+                </p>
+              </div>
+
+              <p className="text-xs text-[#8b7665]">
+                Counting from{" "}
+                {new Date(
+                  `${content.relationshipStartDate}T00:00:00`
+                ).toLocaleDateString("en-US", {
+                  month: "long",
+                  day: "numeric",
+                  year: "numeric"
+                })}{" "}
+                ♡
+              </p>
+            </div>
+          </section>
+
+          <footer className="bg-[#49382f] text-[#f8f0df] text-center px-5 py-14">
+            <Heart
+              className="mx-auto mb-4 text-[#e6aaa2]"
+              size={19}
+              fill="currentColor"
+            />
+
+            <p className="script text-4xl mb-3">
+              {content.displayText.footerScript}
+            </p>
+
+            <p className="text-[10px] tracking-[.2em] uppercase text-[#d4c0a8]">
+              {content.displayText.footerCredit} · {new Date().getFullYear()}
+            </p>
+          </footer>
+        </motion.div>
+      )}
+    </main>
+  );
+}
+            />
 
               <p className="eyebrow mb-3">
                 {content.displayText.counterEyebrow}
