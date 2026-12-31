@@ -13,14 +13,13 @@ export default function AdminPage() {
  const [password,setPassword]=useState("");
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState("");
- const [files,setFiles]=useState<Record<string,string>>({});
  useEffect(()=>{fetch("/content/site-content.json").then(r=>r.json()).then(setData).catch(()=>setMessage("Could not load the website content."));},[]);
  if(!data) return <main className="min-h-screen paper-bg p-6 text-center">Loading your editor…</main>;
  const set=(key:keyof Content,value:any)=>setData({...data,[key]:value});
  const updateMemory=(i:number,key:string,value:string)=>setData({...data,timeline:data.timeline.map((m,n)=>n===i?({...m,[key]:value}):m)});
  const move=(i:number,dir:number)=>{const arr=[...data.timeline];const j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];set("timeline",arr);};
- const upload=async(i:number,file?:File)=>{if(!file)return;const reader=new FileReader();reader.onload=()=>{const src=String(reader.result);setData(d=>d?({...d,timeline:d.timeline.map((m,n)=>n===i?({...m,photo:{...m.photo,src}}):m)}):d);setFiles(f=>({...f,[String(i)]:src}));};reader.readAsDataURL(file);};
- const publish=async()=>{setBusy(true);setMessage("");try{const res=await fetch("/api/publish",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({content:data})});const result=await res.json();if(!res.ok)throw new Error(result.error||"Publish failed");setMessage("Published! Vercel will deploy your updated website in about a minute.");setFiles({});}catch(e){setMessage(e instanceof Error?e.message:"Something went wrong.");}finally{setBusy(false);}};
+ const upload=async(i:number,file?:File)=>{if(!file)return;const reader=new FileReader();reader.onload=()=>{const src=String(reader.result);setData(d=>d?({...d,timeline:d.timeline.map((m,n)=>n===i?({...m,photo:{...m.photo,src}}):m)}):d);};reader.readAsDataURL(file);};
+ const publish=async()=>{setBusy(true);setMessage("");try{const res=await fetch("/api/publish",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({content:data})});const result=await res.json();if(!res.ok)throw new Error(result.error||"Publish failed");setMessage("Published! Vercel will deploy your updated website in about a minute.");}catch(e){setMessage(e instanceof Error?e.message:"Something went wrong.");}finally{setBusy(false);}};
  const inputClass="w-full rounded-xl border border-[#d9c7aa] bg-white/80 px-3 py-3 text-sm text-[#49382f] outline-none focus:border-[#a9575d]";
  const labelClass="mb-1 block text-xs uppercase tracking-wider text-[#8b7665]";
  return <main className="paper-bg min-h-screen px-4 py-8 sm:px-8">
