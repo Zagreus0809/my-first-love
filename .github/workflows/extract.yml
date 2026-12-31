@@ -1,3 +1,4 @@
+
 name: Extract Website Project
 
 on:
@@ -15,7 +16,7 @@ jobs:
 
       - name: Extract website files
         run: |
-          unzip my-first-love-nextjs.zip -d extracted
+          unzip -o my-first-love-nextjs.zip -d extracted
           cp -a extracted/my-first-love/. .
           rm -rf extracted
           rm my-first-love-nextjs.zip
@@ -25,5 +26,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Add My First Love website"
+          git commit -m "Update My First Love website"
           git push
