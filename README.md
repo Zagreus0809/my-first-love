@@ -62,3 +62,18 @@ You can also build locally with `npm run build`; the static website will be gene
 - The hidden surprise opens when the visitor taps the sealed-letter button near the bottom.
 - The date counter uses the browser's local date. Update the start date to the day you want to count from.
 - This is a private-by-link website, not password-protected. Anyone with the URL can view it. Avoid adding sensitive private information.
+
+## Private editor and publishing setup
+
+The editor is available at `/admin`. It can edit all visible text, add/remove/reorder story entries, and upload a photo for each story. Publishing commits `public/content/site-content.json` and uploaded images to GitHub; Vercel deploys the update.
+
+In Vercel, open **Project → Settings → Environment Variables** and add these variables for Production (and Preview if desired):
+
+- `GITHUB_OWNER` = `Zagreus0809`
+- `GITHUB_REPO` = `my-first-love`
+- `GITHUB_TOKEN` = a GitHub fine-grained personal access token for this repository, with **Contents: Read and write** permission
+- `ADMIN_PASSWORD` = a strong, private password you create for the editor
+
+Create the token in GitHub Settings → Developer settings → Personal access tokens → Fine-grained tokens. Restrict it to the `my-first-love` repository and grant only Contents read/write. Never put the token in browser code or share it with anyone.
+
+After adding the variables, redeploy the Vercel project. Then visit `https://YOUR-VERCEL-DOMAIN/admin`. Keep that URL and password private. The editor requires the Vercel server runtime and therefore does not use static export.
