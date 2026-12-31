@@ -15,7 +15,7 @@ export default function AdminPage() {
  const [message,setMessage]=useState("");
  useEffect(()=>{fetch("/content/site-content.json").then(r=>r.json()).then(setData).catch(()=>setMessage("Could not load the website content."));},[]);
  if(!data) return <main className="min-h-screen paper-bg p-6 text-center">Loading your editor…</main>;
- const set=(key:keyof Content,value:any)=>setData({...data,[key]:value});
+ const set = <K extends keyof Content,>(key: K, value: Content[K]) => setData(current => current ? ({ ...current, [key]: value }) : current);
  const updateMemory=(i:number,key:string,value:string)=>setData({...data,timeline:data.timeline.map((m,n)=>n===i?({...m,[key]:value}):m)});
  const move=(i:number,dir:number)=>{const arr=[...data.timeline];const j=i+dir;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];set("timeline",arr);};
  const upload=async(i:number,file?:File)=>{if(!file)return;const reader=new FileReader();reader.onload=()=>{const src=String(reader.result);setData(d=>d?({...d,timeline:d.timeline.map((m,n)=>n===i?({...m,photo:{...m.photo,src}}):m)}):d);};reader.readAsDataURL(file);};
