@@ -3,12 +3,17 @@
   "senderName": "Lans",
   "relationshipStartDate": "2026-11-02",
   "introLine": "",
-  "letterGreeting": "To my first love,",
+  "letterGreeting": "To my first love, Keira,",
   "letterParagraphs": [
-    "I made this little corner of the internet just for you. It may be simple, but every part of it carries a thought of you and a little piece of what you mean to me.",
-    "I want you to have somewhere you can return to whenever you want to remember our moments. The big ones, the quiet ones, and even the ordinary days that somehow become special because you're in them.",
-    "Thank you for being part of my days and for giving me memories I never want to take for granted. I may not always find the perfect words, but I hope my actions keep showing you how much you matter to me.",
-    "Here's to every memory we've made, every laugh still waiting for us, and all the beautiful little moments that are yet to come."
+    "If there's one thing I'm certain of, it's that I'm genuinely glad our paths crossed.",
+    "I sometimes find myself thinking about how everything started, our first meeting, our first date, and all the little moments that eventually brought us to where we are now. They may seem like simple memories, but they're moments I find myself looking back on with a smile.",
+    "I know distance isn't always easy. There are days when I wish I could be beside you instead of seeing you through a screen. I wish I could take you out, hold your hand, share a meal with you, and experience even the simplest things together. But even with the distance between us, I don't want that to stop me from making you feel appreciated.",
+    "Now that I've been given the chance to court you, I want to make the most of it. I want to get to know the little things about you, understand the things that make you happy, listen to your stories, support your dreams, and be someone you can feel comfortable being yourself around.",
+    "I still remember when I asked if I could court you and you asked me if I was willing to wait. I said yes, and when you told me that it would be worth it, I carried those words with me. I don't know exactly what the future holds for us, but I know that I'm willing to take things one step at a time. I don't want to rush you or make you feel that you owe me anything. I simply want to show you, through my actions and consistency, that my intentions are genuine.",
+    "I hope that as time passes, we'll have more stories to tell, more places to visit, more pictures to look back on, and more reasons to be grateful that we found each other.",
+    "And whenever the distance feels a little too much, I hope you remember that somewhere, there's someone who genuinely looks forward to seeing you, hearing your stories, and making more memories with you",
+    "Thank you for allowing me to be part of your life and for giving me this opportunity to know you in a deeper way.",
+    "Until the next time I get to see you, take care of yourself."
   ],
   "letterSignoff": "With all my heart,",
   "timeline": [
@@ -31,15 +36,6 @@
       }
     },
     {
-      "date": "A little closer",
-      "title": "Our first date",
-      "description": "One of those days I wish I could press pause on and experience all over again.",
-      "photo": {
-        "src": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=1200&q=85",
-        "alt": "Soft pink flowers"
-      }
-    },
-    {
       "date": "Still unfolding",
       "title": "More memories to make",
       "description": "This story is still being written, and I can't wait for the pages ahead.",
@@ -51,9 +47,9 @@
   ],
   "displayText": {
     "envelopeEyebrow": "",
-    "envelopeHeading": "",
+    "envelopeHeading": "Our Little Collection of Memories ",
     "tapHint": "Tap the little heart to open ♡",
-    "envelopeFooter": "made with love, and only you in mind ♡",
+    "envelopeFooter": "",
     "heroEyebrow": "A collection of little forever moments",
     "heroScript": "this little place is ours.",
     "comeInside": "Come inside",
@@ -65,6 +61,6 @@
     "counterText": "Every day is a page worth keeping.",
     "counterLabel": "days and counting",
     "footerScript": "To more memories together",
-    "footerCredit": "made with love"
+    "footerCredit": ""
   }
 }
