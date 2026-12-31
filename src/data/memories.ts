@@ -60,4 +60,24 @@ export const siteContent = {
       }
     }
   ] satisfies TimelineMemory[]
+    ],
+  displayText: {
+    envelopeEyebrow: "A letter, just for you",
+    envelopeHeading: "A little something for you",
+    tapHint: "Tap the little heart to open ♡",
+    envelopeFooter: "made with love, and only you in mind ♡",
+    heroEyebrow: "A collection of little forever moments",
+    heroScript: "this little place is ours.",
+    comeInside: "Come inside",
+    letterEyebrow: "A letter from my heart",
+    storyEyebrow: "Every story has its little chapters",
+    storyHeading: "The story so far",
+    storySubheading: "And the best part is, we're not done yet.",
+    counterEyebrow: "A little count of us",
+    counterText: "Every day is a page worth keeping.",
+    counterLabel: "days and counting",
+    footerScript: "To more memories together",
+    footerCredit: "made with love"
+  }
+};
 };
